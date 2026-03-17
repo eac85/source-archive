@@ -1,65 +1,66 @@
-import Image from "next/image";
+import Link from "next/link";
+import BagCard from "./components/BagCard";
+import { bags } from "../data/bags";
+import type { Bag } from "./types";
 
 export default function Home() {
+  const featured = (bags as unknown as Bag[]).slice(0, 3);
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <div className="py-12 sm:py-16">
+      <section className="relative overflow-hidden rounded-3xl border border-line bg-white/40 px-6 py-14 shadow-sm sm:px-10 sm:py-18">
+        <div className="absolute inset-0 bg-[radial-gradient(70%_60%_at_50%_0%,rgba(14,14,15,0.08),transparent_70%)]" />
+        <div className="relative">
+          <p className="text-xs font-medium uppercase tracking-[0.2em] text-muted">
+            Curated vintage handbags
           </p>
+          <h1 className="mt-4 max-w-2xl text-4xl font-semibold tracking-tight text-ink sm:text-5xl">
+            Luxury, lived-in beautifully—handpicked for your everyday archive.
+          </h1>
+          <p className="mt-5 max-w-xl text-base leading-7 text-muted sm:text-lg">
+            Source Archive is a small vintage boutique for timeless pieces with
+            character: patina, provenance, and that perfect “found it” feeling.
+          </p>
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+            <Link
+              href="/shop"
+              className="inline-flex items-center justify-center rounded-full bg-ink px-6 py-3 text-sm font-semibold text-cream shadow-sm transition hover:bg-ink-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink/25"
+            >
+              Browse the Collection
+            </Link>
+            <Link
+              href="/about"
+              className="inline-flex items-center justify-center rounded-full border border-line bg-white/30 px-6 py-3 text-sm font-semibold text-ink transition hover:bg-white/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink/25"
+            >
+              Our story
+            </Link>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+      </section>
+
+      <section className="mt-14 sm:mt-16">
+        <div className="flex items-end justify-between gap-4">
+          <div>
+            <h2 className="text-2xl font-semibold tracking-tight text-ink">
+              Featured Bags
+            </h2>
+            <p className="mt-2 text-sm text-muted">
+              Three favorites, freshly sourced.
+            </p>
+          </div>
+          <Link
+            href="/shop"
+            className="hidden text-sm font-medium text-ink underline-offset-4 hover:underline sm:inline"
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+            View all
+          </Link>
         </div>
-      </main>
+
+        <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {featured.map((bag, idx) => (
+            <BagCard key={bag.id} bag={bag} priority={idx === 0} />
+          ))}
+        </div>
+      </section>
     </div>
   );
 }

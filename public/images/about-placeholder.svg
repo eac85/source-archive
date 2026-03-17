@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1050" viewBox="0 0 1400 1050">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#f3eee6"/>
+    </linearGradient>
+  </defs>
+  <rect width="1400" height="1050" fill="url(#bg)"/>
+  <rect x="90" y="90" width="1220" height="870" rx="56" fill="#ffffff" stroke="rgba(14,14,15,0.14)" stroke-width="6"/>
+  <text x="150" y="210" font-family="Arial, Helvetica, sans-serif" font-size="34" fill="rgba(14,14,15,0.65)" letter-spacing="3">SOURCE ARCHIVE</text>
+  <text x="150" y="265" font-family="Arial, Helvetica, sans-serif" font-size="24" fill="rgba(14,14,15,0.55)">About photo placeholder</text>
+  <path d="M240 820c130-200 260-290 420-290s290 90 500 290" fill="none" stroke="rgba(14,14,15,0.20)" stroke-width="10" stroke-linecap="round"/>
+  <path d="M350 760c95-140 185-200 310-200s215 60 360 200" fill="none" stroke="rgba(14,14,15,0.16)" stroke-width="10" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#f3eee6"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="900" fill="url(#bg)"/>
+  <rect x="90" y="90" width="1020" height="720" rx="48" fill="#ffffff" stroke="rgba(14,14,15,0.14)" stroke-width="6"/>
+  <path d="M360 410c0-140 110-250 240-250s240 110 240 250" fill="none" stroke="#0e0e0f" stroke-width="22" stroke-linecap="round"/>
+  <path d="M300 420h600c18 0 34 13 38 31l44 210c5 24-13 47-38 47H256c-25 0-43-23-38-47l44-210c4-18 20-31 38-31z" fill="#0e0e0f"/>
+  <circle cx="600" cy="560" r="24" fill="#f7f2ea"/>
+  <text x="120" y="175" font-family="Arial, Helvetica, sans-serif" font-size="28" fill="rgba(14,14,15,0.65)" letter-spacing="3">SOURCE ARCHIVE</text>
+  <text x="120" y="215" font-family="Arial, Helvetica, sans-serif" font-size="22" fill="rgba(14,14,15,0.55)">Bag 1 " Placeholder</text>
+</svg>
